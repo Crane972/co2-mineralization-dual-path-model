@@ -1,0 +1,157 @@
+TITLE Carbon-free Ca-silicate transport benchmark
+RATES
+CaSilicate
+-start
+10 acid = 1
+20 remaining = 1
+30 IF M0 > 0 THEN remaining = (M/M0)^0.67
+40 dm = PARM(1)*acid*remaining*TIME
+50 IF dm > M THEN dm = M
+60 IF dm < 0 THEN dm = 0
+70 SAVE dm
+-end
+SELECTED_OUTPUT
+-file selected.tsv
+-reset false
+-high_precision true
+-state true
+-simulation true
+-step true
+USER_PUNCH
+-headings cell seconds water aqC calcite tracer pH Ca Si
+-start
+10 PUNCH CELL_NO, TOTAL_TIME, TOT("water"), TOTMOLE("C"), EQUI("Calcite"), TOT("Br"), -LA("H+"), TOT("Ca"), TOT("Si")
+-end
+SOLUTION 0 injection
+units mol/kgw
+temp 25
+pH 4
+Na 0.01
+Cl 0.01 charge
+C(4) 0.01
+Br 0.001
+END
+SOLUTION 1-24 carbon_free
+units mol/kgw
+temp 25
+pH 7
+Na 0.01
+Ca 0.0001
+Cl 0.0102 charge
+-water 1
+EQUILIBRIUM_PHASES 1-24
+Calcite 0 0
+REACTION 1
+CaSiO3 1
+0.0003125 moles
+REACTION 2
+CaSiO3 1
+0.0003125 moles
+REACTION 3
+CaSiO3 1
+0.0003125 moles
+REACTION 4
+CaSiO3 1
+0.0003125 moles
+REACTION 5
+CaSiO3 1
+0.0003125 moles
+REACTION 6
+CaSiO3 1
+0.0003125 moles
+REACTION 7
+CaSiO3 1
+0.0003125 moles
+REACTION 8
+CaSiO3 1
+0.0003125 moles
+REACTION 9
+CaSiO3 1
+0.0003125 moles
+REACTION 10
+CaSiO3 1
+0.0003125 moles
+REACTION 11
+CaSiO3 1
+0.0003125 moles
+REACTION 12
+CaSiO3 1
+0.0003125 moles
+REACTION 13
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 14
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 15
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 16
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 17
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 18
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 19
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 20
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 21
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 22
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 23
+CaSiO3 1
+0.000104166666666667 moles
+REACTION 24
+CaSiO3 1
+0.000104166666666667 moles
+USE solution none
+END
+TRANSPORT
+-cells 24
+-shifts 48
+-time_step 1800
+-initial_time 0
+-lengths 0.0416666666666667
+-dispersivities 0.02
+-diffusion_coefficient 0
+-boundary_conditions flux flux
+-flow_direction forward
+-punch_cells 1-24
+-punch_frequency 1
+-print_cells 24
+-print_frequency 48
+-warnings false
+END
+SOLUTION 0 flush
+units mol/kgw
+temp 25
+pH 7
+Na 0.01
+Ca 0.0001
+Cl 0.0102 charge
+END
+TRANSPORT
+-cells 24
+-shifts 96
+-time_step 1800
+-initial_time 86400
+-lengths 0.0416666666666667
+-dispersivities 0.02
+-diffusion_coefficient 0
+-boundary_conditions flux flux
+-flow_direction forward
+-punch_cells 1-24
+-punch_frequency 1
+-print_cells 24
+-print_frequency 96
+-warnings false
+END
